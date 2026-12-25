@@ -7,15 +7,14 @@
 
 ## 📌 Project Overview
 
-The **Tender Alert System** is a full-stack government procurement management application built as a semester project to demonstrate practical implementation of **Data Structures and Algorithms** in C#.
+The **Tender Alert System** is a government procurement management application built as a semester project to demonstrate practical implementation of **Data Structures and Algorithms** in C#.
 
-It consists of three parts:
+It consists of two parts:
 
 | Part | Technology | Description |
 |------|-----------|-------------|
-| Console App | C# .NET 9 | Menu-driven terminal application |
-| Desktop App | C# WinForms .NET 9 | Graphical desktop GUI |
-| Web Frontend | HTML / CSS / JavaScript | Modern browser-based UI |
+| Desktop App | C# WinForms .NET 9 | Graphical desktop GUI — full backend DSA implementation |
+| Web Frontend | HTML / CSS / JavaScript | Modern browser-based UI — open `index.html` in any browser |
 
 ---
 
@@ -24,32 +23,25 @@ It consists of three parts:
 ```
 Tender Alert DSA/
 │
-├── TenderAlertSolution/        ← Open this in Visual Studio
-│   └── TenderAlertComplete.sln
+├── TenderAlertSolution/           ← Open this .sln in Visual Studio
+│   ├── TenderAlertComplete.sln
+│   └── Frontend/
+│       ├── index.html
+│       ├── style.css
+│       └── app.js
 │
-├── TenderAlertSystem/          ← Console Application
+├── TenderAlertSystemGUI/          ← WinForms Desktop App (C# backend + GUI)
 │   ├── Models/
 │   │   ├── Tender.cs
 │   │   ├── User.cs
 │   │   └── Notification.cs
 │   ├── DataStructures/
-│   │   ├── CustomLinkedList.cs
-│   │   ├── CustomHashTable.cs
-│   │   ├── AVLTree.cs
-│   │   ├── MinHeap.cs
-│   │   ├── Trie.cs
-│   │   └── CustomQueue.cs
-│   ├── Services/
-│   │   ├── TenderManager.cs
-│   │   ├── UserManager.cs
-│   │   ├── SearchManager.cs
-│   │   ├── AlertManager.cs
-│   │   ├── NotificationManager.cs
-│   │   ├── DataStore.cs
-│   │   └── SampleData.cs
-│   └── Program.cs
-│
-├── TenderAlertSystemGUI/       ← WinForms Desktop App
+│   │   ├── CustomLinkedList.cs    ← Singly Linked List
+│   │   ├── CustomHashTable.cs     ← Hash Table (separate chaining)
+│   │   ├── AVLTree.cs             ← Self-balancing BST
+│   │   ├── MinHeap.cs             ← Array-based Min Heap
+│   │   ├── Trie.cs                ← Prefix Tree
+│   │   └── CustomQueue.cs        ← Circular Queue
 │   ├── Forms/
 │   │   ├── MainForm.cs
 │   │   ├── DashboardPanel.cs
@@ -58,12 +50,17 @@ Tender Alert DSA/
 │   │   ├── SearchPanel.cs
 │   │   ├── DeadlinesPanel.cs
 │   │   ├── UsersPanel.cs
-│   │   ├── NotificationsPanel.cs
-│   │   ├── ColorPalette.cs
-│   │   └── UIHelper.cs
-│   └── (shared Models, DataStructures, Services)
+│   │   └── NotificationsPanel.cs
+│   └── Services/
+│       ├── TenderManager.cs
+│       ├── UserManager.cs
+│       ├── SearchManager.cs
+│       ├── AlertManager.cs
+│       ├── NotificationManager.cs
+│       ├── DataStore.cs
+│       └── SampleData.cs
 │
-└── TenderAlertWeb/             ← HTML/CSS/JS Web Frontend
+└── TenderAlertWeb/                ← Web Frontend (HTML/CSS/JS)
     ├── index.html
     ├── style.css
     └── app.js
@@ -71,7 +68,7 @@ Tender Alert DSA/
 
 ---
 
-## 🧮 Data Structures Implemented
+## 🧮 Data Structures Implemented (in C# — manually, no built-in replacements)
 
 | # | Data Structure | File | Purpose |
 |---|---------------|------|---------|
@@ -101,27 +98,21 @@ Tender Alert DSA/
 
 ## 🚀 How to Run
 
-### Console App
-```bash
-cd TenderAlertSystem
-dotnet run
-```
+### Web Frontend (easiest)
+Open `TenderAlertWeb/index.html` in Chrome, Edge, or Firefox. No install needed.
 
 ### WinForms Desktop App
 ```bash
 cd TenderAlertSystemGUI
 dotnet run
 ```
-Or open `TenderAlertSolution/TenderAlertComplete.sln` in **Visual Studio Community** and press **F5**.
-
-### Web Frontend
-Open `TenderAlertWeb/index.html` in any browser (Chrome, Edge, Firefox).
+Or open `TenderAlertSolution/TenderAlertComplete.sln` in **Visual Studio Community** → press **F5**.
 
 ---
 
 ## ✅ Features
 
-- Browse all 50 fictional government tenders
+- Browse 50 fictional government tenders
 - Add, edit, delete tender records
 - Search by ID (Hash Table), title prefix (Trie), date (AVL Tree), category, location
 - View upcoming deadlines ordered by Min Heap
@@ -131,22 +122,21 @@ Open `TenderAlertWeb/index.html` in any browser (Chrome, Edge, Firefox).
 
 ---
 
-## 🔒 Security Notes
+## 🔒 Security
 
-- No hardcoded credentials, API keys, or passwords anywhere in the codebase
+- No hardcoded credentials, API keys, or secrets anywhere in the code
 - Local JSON files only — no external APIs or databases
 - All input validated before processing
-- `.gitignore` excludes local data files and build artifacts
 
 ---
 
 ## 👨‍💻 Developer
 
 **Obaid U Ashfaq**
-- GitHub: [github.com/bababutt934](https://github.com/bababutt934)
+GitHub: [github.com/bababutt934-rgb](https://github.com/bababutt934-rgb)
 
 ---
 
 ## 📚 Academic Context
 
-This project was developed as a **Data Structures and Algorithms** semester project for a third-semester Software Engineering program. Every data structure is manually implemented without using built-in .NET collections as replacements.
+Built as a **Data Structures and Algorithms** semester project — 3rd semester Software Engineering. Every data structure is manually implemented from scratch.
