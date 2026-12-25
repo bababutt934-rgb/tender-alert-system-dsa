@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="../TenderAlertSystem/TenderAlertSystem.csproj" />
+  <Project Path="../TenderAlertSystemGUI/TenderAlertSystemGUI.csproj" />
+</Solution>

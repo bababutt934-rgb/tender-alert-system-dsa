@@ -1,0 +1,15 @@
+# Build output
+bin/
+obj/
+*.user
+*.suo
+.vs/
+
+# JSON data files (local data, not part of source)
+Data/Tenders.json
+Data/Users.json
+Data/Notifications.json
+
+# OS
+Thumbs.db
+.DS_Store

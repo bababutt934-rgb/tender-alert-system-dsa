@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Tender Alert System</title>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- ══════════════════ TOP NAV ══════════════════ -->
+<header>
+  <div class="nav-brand">
+    <span class="nav-icon">🏛</span>
+    <div>
+      <div class="nav-title">Tender Alert System</div>
+      <div class="nav-sub">Government Procurement Portal — DSA Project</div>
+    </div>
+  </div>
+  <nav class="nav-links">
+    <a href="#" class="nav-link active" data-page="dashboard">Dashboard</a>
+    <a href="#" class="nav-link" data-page="tenders">Tenders</a>
+    <a href="#" class="nav-link" data-page="search">Search</a>
+    <a href="#" class="nav-link" data-page="deadlines">Deadlines</a>
+    <a href="#" class="nav-link" data-page="users">Users</a>
+    <a href="#" class="nav-link" data-page="notifications">Notifications</a>
+  </nav>
+</header>
+
+<!-- ══════════════════ MAIN ══════════════════ -->
+<main>
+
+  <!-- ─── DASHBOARD ─── -->
+  <section id="page-dashboard" class="page active">
+    <div class="page-header">
+      <h1>Dashboard</h1>
+      <p>Live overview of all government tenders</p>
+    </div>
+
+    <!-- Stat cards -->
+    <div class="stats-row" id="stats-row"></div>
+
+    <!-- Two columns -->
+    <div class="two-col">
+      <div class="card">
+        <div class="card-head">
+          <span>⏰ Upcoming Deadlines</span>
+          <span class="badge">Top 8</span>
+        </div>
+        <table class="data-table" id="dash-deadline-table">
+          <thead><tr><th>ID</th><th>Title</th><th>Closing</th><th>Days</th><th>Status</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="card">
+        <div class="card-head">
+          <span>📊 Tenders by Category</span>
+        </div>
+        <div id="category-chart"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── ALL TENDERS ─── -->
+  <section id="page-tenders" class="page">
+    <div class="page-header">
+      <h1>All Tenders</h1>
+      <p>Browse and manage the complete tender registry</p>
+    </div>
+
+    <div class="toolbar">
+      <div class="search-box">
+        <span>🔍</span>
+        <input type="text" id="tender-filter" placeholder="Filter by ID, title, department..."/>
+      </div>
+      <select id="cat-filter" class="select-input">
+        <option value="">All Categories</option>
+      </select>
+      <select id="loc-filter" class="select-input">
+        <option value="">All Locations</option>
+      </select>
+      <button class="btn-primary" onclick="openAddModal()">+ Add Tender</button>
+    </div>
+
+    <div class="card no-pad">
+      <table class="data-table" id="tenders-table">
+        <thead>
+          <tr>
+            <th>ID</th><th>Title</th><th>Department</th><th>Category</th>
+            <th>Location</th><th>Budget (PKR)</th><th>Closing</th><th>Status</th><th>Actions</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div class="table-footer" id="tender-count"></div>
+  </section>
+
+  <!-- ─── SEARCH ─── -->
+  <section id="page-search" class="page">
+    <div class="page-header">
+      <h1>Search Tenders</h1>
+      <p>Powered by Hash Table · Trie · AVL Tree</p>
+    </div>
+
+    <div class="search-tabs">
+      <button class="stab active" data-stab="id">🔑 By ID</button>
+      <button class="stab" data-stab="prefix">🌳 Prefix (Trie)</button>
+      <button class="stab" data-stab="date">📅 By Date</button>
+      <button class="stab" data-stab="category">📂 Category</button>
+      <button class="stab" data-stab="location">📍 Location</button>
+    </div>
+
+    <div class="card search-card">
+      <div class="stab-content active" id="stab-id">
+        <label>Tender ID</label>
+        <div class="input-row">
+          <input type="text" id="search-id-val" class="text-input" placeholder="e.g. TND001"/>
+          <button class="btn-primary" onclick="searchByID()">Search</button>
+        </div>
+        <div class="ds-tag">Uses: Hash Table — O(1) average</div>
+      </div>
+      <div class="stab-content" id="stab-prefix">
+        <label>Title prefix</label>
+        <div class="input-row">
+          <input type="text" id="search-prefix-val" class="text-input" placeholder="e.g. Comp"/>
+          <button class="btn-primary" onclick="searchByPrefix()">Search</button>
+        </div>
+        <div class="ds-tag">Uses: Trie — O(prefix + results)</div>
+      </div>
+      <div class="stab-content" id="stab-date">
+        <label>Closing Date</label>
+        <div class="input-row">
+          <input type="date" id="search-date-val" class="text-input"/>
+          <button class="btn-primary" onclick="searchByDate()">Search</button>
+        </div>
+        <div class="ds-tag">Uses: AVL Tree — O(log n)</div>
+      </div>
+      <div class="stab-content" id="stab-category">
+        <label>Category</label>
+        <div class="input-row">
+          <select id="search-cat-val" class="text-input select-input"></select>
+          <button class="btn-primary" onclick="searchByCategory()">Search</button>
+        </div>
+        <div class="ds-tag">Uses: Linear scan — O(n)</div>
+      </div>
+      <div class="stab-content" id="stab-location">
+        <label>Location</label>
+        <div class="input-row">
+          <select id="search-loc-val" class="text-input select-input"></select>
+          <button class="btn-primary" onclick="searchByLocation()">Search</button>
+        </div>
+        <div class="ds-tag">Uses: Linear scan — O(n)</div>
+      </div>
+    </div>
+
+    <div id="search-results-wrap" style="display:none">
+      <div class="result-header" id="search-result-count"></div>
+      <div class="card no-pad">
+        <table class="data-table" id="search-result-table">
+          <thead><tr><th>ID</th><th>Title</th><th>Dept</th><th>Category</th><th>Location</th><th>Budget</th><th>Closing</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── DEADLINES ─── -->
+  <section id="page-deadlines" class="page">
+    <div class="page-header">
+      <h1>Upcoming Deadlines</h1>
+      <p>Sorted by nearest closing date — Min Heap</p>
+    </div>
+    <div class="legend-row">
+      <span class="legend urgent">● URGENT ≤7 days</span>
+      <span class="legend warning">● Closing ≤30 days</span>
+      <span class="legend ok">● Open</span>
+      <span class="legend expired">● Expired</span>
+    </div>
+    <div class="card no-pad">
+      <table class="data-table" id="deadline-table">
+        <thead><tr><th>#</th><th>ID</th><th>Title</th><th>Department</th><th>Category</th><th>Closing</th><th>Days Left</th><th>Status</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ─── USERS ─── -->
+  <section id="page-users" class="page">
+    <div class="page-header">
+      <h1>User Management</h1>
+      <p>Register users and manage category subscriptions</p>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><span>Register New User</span></div>
+      <div class="form-row">
+        <div class="form-group"><label>User ID</label><input type="text" id="new-uid" class="text-input" placeholder="USR004"/></div>
+        <div class="form-group"><label>Full Name</label><input type="text" id="new-uname" class="text-input" placeholder="Full Name"/></div>
+        <div class="form-group"><label>Email</label><input type="text" id="new-uemail" class="text-input" placeholder="email@example.com"/></div>
+        <div class="form-group align-end"><button class="btn-primary" onclick="registerUser()">Register</button></div>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="card no-pad">
+        <div class="card-head pad"><span>Registered Users</span></div>
+        <table class="data-table" id="users-table">
+          <thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Subscriptions</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="card" id="sub-panel">
+        <div class="card-head"><span id="sub-panel-title">Select a user to manage subscriptions</span></div>
+        <div id="sub-list" class="chip-list"></div>
+        <div class="form-row" style="margin-top:16px">
+          <select id="sub-cat-select" class="text-input select-input" style="flex:1"></select>
+          <button class="btn-primary" onclick="subscribeCat()">Subscribe</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── NOTIFICATIONS ─── -->
+  <section id="page-notifications" class="page">
+    <div class="page-header">
+      <h1>Notifications</h1>
+      <p>Subscription-based alerts — FIFO Circular Queue</p>
+    </div>
+    <div class="toolbar">
+      <select id="noti-user-filter" class="select-input" onchange="renderNotifications()">
+        <option value="">All Users</option>
+      </select>
+      <label class="toggle-label">
+        <input type="checkbox" id="show-unread-only" onchange="renderNotifications()"/> Unread only
+      </label>
+    </div>
+    <div id="noti-list" class="noti-list"></div>
+  </section>
+
+</main>
+
+<!-- ══════════════════ ADD / EDIT MODAL ══════════════════ -->
+<div id="modal-overlay" class="modal-overlay hidden">
+  <div class="modal">
+    <div class="modal-head">
+      <span id="modal-title">Add New Tender</span>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-grid">
+        <div class="form-group"><label>Tender ID *</label><input type="text" id="m-id" class="text-input" placeholder="TND051"/></div>
+        <div class="form-group"><label>Category *</label>
+          <select id="m-cat" class="text-input select-input">
+            <option>IT</option><option>Construction</option><option>Medical Equipment</option>
+            <option>Office Supplies</option><option>Transportation</option><option>Electrical Equipment</option>
+            <option>Agriculture</option><option>Other</option>
+          </select>
+        </div>
+        <div class="form-group full"><label>Title *</label><input type="text" id="m-title" class="text-input" placeholder="Tender title"/></div>
+        <div class="form-group"><label>Department *</label><input type="text" id="m-dept" class="text-input"/></div>
+        <div class="form-group"><label>Location *</label><input type="text" id="m-loc" class="text-input"/></div>
+        <div class="form-group"><label>Budget (PKR) *</label><input type="number" id="m-budget" class="text-input" min="0"/></div>
+        <div class="form-group"><label>Publication Date</label><input type="date" id="m-pub" class="text-input"/></div>
+        <div class="form-group"><label>Closing Date *</label><input type="date" id="m-close" class="text-input"/></div>
+        <div class="form-group full"><label>Description</label><textarea id="m-desc" class="text-input" rows="3" placeholder="Tender description..."></textarea></div>
+      </div>
+      <div id="modal-err" class="modal-err hidden"></div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn-secondary" onclick="closeModal()">Cancel</button>
+      <button class="btn-primary" onclick="saveTender()">Save Tender</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ DETAIL MODAL ══════════════════ -->
+<div id="detail-overlay" class="modal-overlay hidden">
+  <div class="modal modal-wide">
+    <div class="modal-head">
+      <span id="detail-title">Tender Details</span>
+      <button class="modal-close" onclick="closeDetail()">✕</button>
+    </div>
+    <div class="modal-body" id="detail-body"></div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
